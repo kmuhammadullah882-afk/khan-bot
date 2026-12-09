@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHAN BOT</title>
+<style>
+body{background:#0a0f1e;color:white;font-family:Arial;text-align:center;padding:15px}
+h1{color:#00e5ff}
+.box{background:#111a33;padding:15px;border-radius:15px;margin:10px 0}
+button{padding:10px 15px;margin:5px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
+.pair{background:#1e2a4a;color:white}
+.pair.active{background:#00e5ff;color:black}
+.time{background:#1e2a4a;color:white}
+.time.active{background:#00ff88;color:black}
+.gen{background:#00e5ff;font-size:18px;width:100%;padding:15px}
+#signal{font-size:30px;margin:15px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>KHAN BOT</h1>
+<p>AI Ready - Live Signal</p>
+
+<div class="box">
+<h3>Select Pair</h3>
+<button class="pair active" onclick="setPair(this,'EUR/USD')">EUR/USD</button>
+<button class="pair" onclick="setPair(this,'GBP/USD')">GBP/USD</button>
+<button class="pair" onclick="setPair(this,'USD/JPY')">USD/JPY</button>
+<button class="pair" onclick="setPair(this,'AUD/USD')">AUD/USD</button>
+<button class="pair" onclick="setPair(this,'BTC/USD')">BTC/USD</button>
+</div>
+
+<div class="box">
+<h3>Select Time</h3>
+<button class="time" onclick="setTime(this,5)">5 SEC</button>
+<button class="time active" onclick="setTime(this,10)">10 SEC</button>
+<button class="time" onclick="setTime(this,15)">15 SEC</button>
+<button class="time" onclick="setTime(this,30)">30 SEC</button>
+<button class="time" onclick="setTime(this,60)">1 MIN</button>
+</div>
+
+<div class="box">
+<button class="gen" onclick="generate()">GENERATE SIGNAL</button>
+<div id="analyzing"></div>
+<div id="signal"></div>
+<div id="timer"></div>
+<p style="font-size:12px;color:#aaa">Demo Only - Not Real Trading Advice</p>
+</div>
+
+<script>
+let selPair="EUR/USD";
+let selTime=10;
+function setPair(el,p){document.querySelectorAll('.pair').forEach(b=>b.classList.remove('active'));el.classList.add('active');selPair=p;}
+function setTime(el,t){document.querySelectorAll('.time').forEach(b=>b.classList.remove('active'));el.classList.add('active');selTime=t;}
+function generate(){
+  document.getElementById('analyzing').innerText="ANALYZING...";
+  document.getElementById('signal').innerText="";
+  let i=0;
+  let inv=setInterval(()=>{
+    i+=20;
+    document.getElementById('analyzing').innerText="ANALYZING... "+i+"%";
+    if(i>=100){
+      clearInterval(inv);
+      let s = Math.random()>0.5 ? "UP - BUY" : "DOWN - SELL";
+      let col = s.includes("UP") ? "#00ff88" : "#ff3355";
+      document.getElementById('analyzing').innerText=selPair+" - "+selTime+" SEC";
+      let el=document.getElementById('signal');
+      el.innerText=s; el.style.color=col;
+      let left=5;
+      let t=setInterval(()=>{
+        document.getElementById('timer').innerText="ENTER TRADE WITHIN "+left+"s";
+        left--;
+        if(left<0){clearInterval(t);document.getElementById('timer').innerText="TRADE ENTRY TIME ENDED";}
+      },1000);
+    }
+  },400);
+}
+</script>
+</body>
+</html>
